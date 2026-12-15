@@ -4,7 +4,9 @@
    #pembeli disembunyikan otomatis. */
 (function () {
   var URL_SUPABASE = 'https://hurkjspmrfetyvcoxcgy.supabase.co';
-  var ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh1cmtqc3BtcmZldHl2Y294Y2d5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI1MDg2OTIsImV4cCI6MjEwODA4NDY5Mn0.T9zjXAXBxiOe-bP9kaHSjyiLiM2cjny3hBE4U_cDNbM';
+  // Kunci publishable Supabase (kunci PUBLIK, aman ada di halaman web; hanya bisa membaca view yang
+  // memang dibuka untuk umum). Bukan JWT, jadi hanya dikirim lewat header apikey.
+  var PUBLISHABLE_KEY = 'sb_publishable_kdOnMwkSmTxKhIugyiZVgA_X7vqb6ck';
   var BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
   var PAKET = { basic: 'Basic', pro: 'Pro', ultimate: 'Ultimate' };
 
@@ -13,7 +15,7 @@
   if (!bagian || !wadah) return;
 
   fetch(URL_SUPABASE + '/rest/v1/pembeli_publik?select=nama_samaran,tier,bulan', {
-    headers: { apikey: ANON_KEY, Authorization: 'Bearer ' + ANON_KEY }
+    headers: { apikey: PUBLISHABLE_KEY }
   })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (data) {

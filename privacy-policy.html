@@ -43,7 +43,7 @@
 <section>
   <div class="container">
     <div class="prose">
-      <p class="updated">Terakhir diperbarui: 23 Oktober 2026</p>
+      <p class="updated">Terakhir diperbarui: 15 Desember 2026</p>
 
       <h2>1. Data yang Disimpan Aplikasi</h2>
       <p>
@@ -56,7 +56,10 @@
       <p>
         TOS Developer <strong>tidak memiliki akses</strong> ke data usaha yang
         tersimpan di aplikasi Anda, dan data tersebut <strong>tidak dikirim ke
-        server milik TOS Developer</strong> atau pihak ketiga mana pun.
+        server milik TOS Developer</strong> atau pihak ketiga mana pun. Satu-satunya
+        data yang dikirim ke server TOS Developer adalah yang diuraikan di bagian 4,
+        dan tidak mencakup produk, transaksi, pelanggan, karyawan, maupun laporan
+        keuangan Anda.
       </p>
 
       <h2>2. Pengecekan Pembaruan Aplikasi</h2>
@@ -75,21 +78,49 @@
         ke TOS Developer (misalnya lewat email/telepon) saat meminta kode aktivasi.
       </p>
 
-      <h2>4. Izin Perangkat</h2>
+      <h2>4. Pengecekan Lisensi &amp; Lisensi Saldo</h2>
+      <p>
+        Aplikasi dapat menghubungi server TOS Developer untuk memeriksa apakah kode
+        lisensi Anda masih berlaku (belum dicabut) dan untuk memeriksa waktu resmi
+        (agar pengaturan jam perangkat tidak dipakai untuk memperpanjang lisensi).
+        Pemeriksaan ini tidak menyertakan data usaha Anda.
+      </p>
+      <p>
+        Khusus lisensi <strong>paket Saldo</strong>, aplikasi juga mengirim laporan
+        berkala ke server TOS Developer yang berisi: kode lisensi, sisa saldo, paket
+        yang dipakai, perkiraan sisa hari, waktu pemakaian terakhir, status jam dan
+        keutuhan pembukuan saldo, versi aplikasi, serta penanda keaslian pembukuan
+        saldo. Data ini dipakai untuk memantau saldo, mencegah penyalahgunaan lisensi,
+        dan membantu Anda bila pembukuan saldo di perangkat rusak. Laporan ini
+        <strong>tidak berisi</strong> produk, transaksi penjualan/pembelian, data
+        pelanggan, data karyawan, ataupun laporan keuangan toko Anda.
+      </p>
+
+      <h2>5. Izin Perangkat</h2>
       <p>Aplikasi dapat meminta izin berikut, sesuai kebutuhan fiturnya:</p>
       <ul>
         <li><strong>Bluetooth</strong> — untuk terhubung ke printer struk thermal.</li>
         <li><strong>Sensor sidik jari / biometrik</strong> — untuk fitur kunci PIN/keamanan aplikasi, jika diaktifkan.</li>
+        <li>
+          <strong>Lokasi (GPS)</strong> — hanya bila pemilik toko menyalakan aturan
+          &quot;Radius GPS&quot; pada fitur Absensi karyawan. Lokasi diambil
+          <strong>hanya pada saat karyawan menekan absen masuk/pulang</strong> untuk
+          memastikan ia berada di sekitar toko; lokasi <strong>tidak dilacak terus-menerus</strong>
+          dan tidak diambil di latar belakang. Hasilnya (jarak dari toko dan koordinat saat
+          absen) disimpan pada data absensi di perangkat Server toko, dapat dilihat pemilik
+          toko, dan tidak dikirim ke TOS Developer.
+        </li>
       </ul>
-      <p>Izin ini tidak dipakai untuk mengumpulkan atau mengirim data ke luar perangkat Anda.</p>
+      <p>Izin ini tidak dipakai untuk mengumpulkan atau mengirim data ke luar perangkat Anda,
+      kecuali yang diuraikan di bagian 4.</p>
 
-      <h2>5. Iklan &amp; Pelacakan</h2>
+      <h2>6. Iklan &amp; Pelacakan</h2>
       <p>
         TOKKO POS <strong>tidak menampilkan iklan</strong> dan <strong>tidak
         menggunakan layanan analitik/pelacakan pihak ketiga</strong> apa pun.
       </p>
 
-      <h2>6. Keamanan Data</h2>
+      <h2>7. Keamanan Data</h2>
       <p>
         Karena data tersimpan lokal di perangkat Anda, keamanan data juga
         bergantung pada keamanan perangkat itu sendiri (mis. kunci layar,
@@ -97,7 +128,7 @@
         fitur kunci PIN aplikasi dan menjaga perangkat kasir Anda tetap aman.
       </p>
 
-      <h2>7. Website tosdev.my.id</h2>
+      <h2>8. Website tosdev.my.id</h2>
       <p>
         Kebijakan ini tentang <em>aplikasi</em>; bagian ini tentang <em>website</em> ini.
         Untuk mengetahui jumlah pengunjung, website memakai
@@ -113,13 +144,13 @@
         lisensi, dan harga tidak pernah ditampilkan.
       </p>
 
-      <h2>8. Perubahan Kebijakan Ini</h2>
+      <h2>9. Perubahan Kebijakan Ini</h2>
       <p>
         Kebijakan privasi ini dapat diperbarui sewaktu-waktu. Perubahan akan
         ditampilkan di halaman ini dengan tanggal pembaruan terbaru.
       </p>
 
-      <h2>9. Hubungi Kami</h2>
+      <h2>10. Hubungi Kami</h2>
       <p>
         Ada pertanyaan soal kebijakan privasi ini? Hubungi kami di
         <a href="mailto:admintosdev@gmail.com">admintosdev@gmail.com</a> atau lihat
