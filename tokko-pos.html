@@ -7,6 +7,17 @@
 <meta name="description" content="TOKKO POS: aplikasi kasir (Point of Sale) untuk mengelola transaksi, stok, keuangan, dan laporan toko dalam satu sistem client-server di jaringan lokal Anda sendiri.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="stylesheet" href="style.css">
+  <style>
+    .vids { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 24px; max-width: 900px; margin: 0 auto; }
+    .vid { margin: 0; min-width: 0; }
+    .vid video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 14px; background: var(--border); box-shadow: var(--shadow-lg); }
+    .vid figcaption { margin-top: 12px; font-size: 0.92rem; color: var(--text-secondary); line-height: 1.4; }
+    .vid figcaption strong { display: block; color: var(--text-primary); }
+    @media (max-width: 820px) {
+      .vids { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -24px; padding: 0 24px 16px; max-width: none; }
+      .vid { flex: 0 0 min(66vw, 280px); scroll-snap-align: center; }
+    }
+  </style>
 </head>
 <body>
 
@@ -144,7 +155,42 @@
   </div>
 </section>
 
-<section class="alt" id="tampilan">
+<section class="alt" id="video">
+  <div class="container">
+    <div class="section-head">
+      <h2>Lihat Cara Pakainya di Toko Anda</h2>
+      <p>Video 18 detik untuk tiap jenis usaha. Layarnya ilustrasi dengan data contoh.</p>
+    </div>
+    <div class="vids">
+      <figure class="vid">
+        <video src="assets/video-umum.mp4" poster="assets/video-umum.webp" width="720" height="1280" preload="none" controls muted playsinline aria-label="Video TOKKO POS untuk Kelontong, minimarket, grosir"></video>
+        <figcaption><strong>Kelontong, minimarket, grosir</strong>Harga eceran, dus, dan grosir</figcaption>
+      </figure>
+      <figure class="vid">
+        <video src="assets/video-fashion.mp4" poster="assets/video-fashion.webp" width="720" height="1280" preload="none" controls muted playsinline aria-label="Video TOKKO POS untuk Fashion"></video>
+        <figcaption><strong>Fashion</strong>Stok per ukuran dan warna</figcaption>
+      </figure>
+      <figure class="vid">
+        <video src="assets/video-hp.mp4" poster="assets/video-hp.webp" width="720" height="1280" preload="none" controls muted playsinline aria-label="Video TOKKO POS untuk Toko HP dan elektronik"></video>
+        <figcaption><strong>Toko HP dan elektronik</strong>Cek garansi dari IMEI</figcaption>
+      </figure>
+      <figure class="vid">
+        <video src="assets/video-apotek.mp4" poster="assets/video-apotek.webp" width="720" height="1280" preload="none" controls muted playsinline aria-label="Video TOKKO POS untuk Apotek dan toko obat"></video>
+        <figcaption><strong>Apotek dan toko obat</strong>Pantau tanggal kedaluwarsa</figcaption>
+      </figure>
+      <figure class="vid">
+        <video src="assets/video-curah.mp4" poster="assets/video-curah.webp" width="720" height="1280" preload="none" controls muted playsinline aria-label="Video TOKKO POS untuk Curah, bahan kue, pertanian"></video>
+        <figcaption><strong>Curah, bahan kue, pertanian</strong>Ketik rupiah, beratnya keluar</figcaption>
+      </figure>
+      <figure class="vid">
+        <video src="assets/video-bangunan.mp4" poster="assets/video-bangunan.webp" width="720" height="1280" preload="none" controls muted playsinline aria-label="Video TOKKO POS untuk Toko bangunan"></video>
+        <figcaption><strong>Toko bangunan</strong>Kiriman tercatat per proyek</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="tampilan">
   <div class="container">
     <div class="section-head">
       <h2>Tampilan Aplikasi</h2>
@@ -168,12 +214,12 @@
   </div>
 </section>
 
-<section id="download">
+<section class="alt" id="download">
   <div class="container">
     <div class="section-head">
       <h2>Tersedia di Windows &amp; Android</h2>
       <p>Pakai di komputer kasir utama, atau di HP/tablet untuk kasir tambahan — semua terhubung di jaringan toko yang sama.</p>
-      <p>Versi terbaru: <strong>2.0.0</strong></p>
+      <p>Versi terbaru: <strong>2.0.1</strong></p>
     </div>
     <div class="grid grid-2">
       <div class="card">
@@ -325,5 +371,11 @@
 
 <script src="script.js"></script>
 <script src="pembeli-terbaru.js"></script>
+<script>
+// Hanya satu video yang berputar dalam satu waktu.
+document.addEventListener('play', function (e) {
+  document.querySelectorAll('.vid video').forEach(function (v) { if (v !== e.target) v.pause(); });
+}, true);
+</script>
 </body>
 </html>
